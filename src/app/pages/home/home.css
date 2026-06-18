@@ -6,7 +6,6 @@
   display: block;
   min-height: 100vh;
   background-color: var(--blue-bg);
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 .portfolio-container {

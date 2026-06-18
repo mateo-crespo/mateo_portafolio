@@ -2,22 +2,17 @@
   <div class="projects-container">
     <h2 class="projects-title">Trabajos Destacados</h2>
     <div class="grid">
-      
-      <div class="card">
+
+      @for (proyecto of projectos; track proyecto.id) {
+        <div class="card">
         <div>
-          <h3>LocalStorage y Rubros</h3>
-          <p>Aplicación diseñada para la gestión y persistencia de datos localmente en el navegador, clasificando información de forma estructurada por rubros.</p>
+          <h3>{{proyecto.titulo}}</h3>
+          <p>{{proyecto.descripcion}}</p>
         </div>
         <a href="https://github.com/mateo-crespo/localstorage-y-rubros.git" target="_blank" class="link-repo">Ver Repositorio →</a>
+        <p>{{proyecto.habilidadesUsadas}}</p>
       </div>
-
-      <div class="card">
-        <div>
-          <h3>Rick and Morty API</h3>
-          <p>Desarrollo interactivo que consume la API externa de Rick and Morty para listar, filtrar y renderizar de forma dinámica las tarjetas de los personajes.</p>
-        </div>
-        <a href="https://github.com/mateo-crespo/Appi-Ricky-and-Morty.git" target="_blank" class="link-repo">Ver Repositorio →</a>
-      </div>
+      }
 
     </div>
   </div>
