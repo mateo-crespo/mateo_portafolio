@@ -1,0 +1,20 @@
+/* Variables locales para que funcione sin tocar el TS */
+.about-card {
+  --blue-medium: #172a45;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+.about-title {
+  font-size: 1.6rem;
+  color: var(--blue-medium);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+.about-text {
+  color: #4a5568;
+  line-height: 1.7;
+}

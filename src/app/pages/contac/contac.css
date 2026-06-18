@@ -1,0 +1,10 @@
+.contact-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.contact-title {
+  color: #172a45;
+  font-size: 2rem;
+}
