@@ -1,21 +1,30 @@
-{ "Projects": [ 
+{
+  "Projects": [
     {
-        "id":"1",
-        "titulo":"Portafolio web desarrollado con Angular",
-        "descripcion": "Desarrollé un portafolio web personal utilizando Angular con el objetivo de presentar mis proyectos, habilidades y experiencia de manera organizada. La aplicación cuenta con una interfaz responsiva, navegación entre secciones y componentes reutilizables para facilitar su mantenimiento y escalabilidad.",
-        "habilidadesUsadas": "Angular, TypeScript, HTML, CSS, diseño web responsivo."
+      "id": "1",
+      "titulo": "Portafolio web desarrollado con Angular",
+      "descripcion": "Desarrollé un portafolio web personal utilizando Angular con el objetivo de presentar mis proyectos, habilidades y experiencia de manera organizada. La aplicación cuenta con una interfaz responsiva, navegación entre secciones y componentes reutilizables para facilitar su mantenimiento y escalabilidad.",
+      "habilidadesUsadas": "Angular, TypeScript, HTML, CSS, diseño web responsivo."
     },
     {
-        "id": "2",
-        "titulo": "Appi-Ricky-and-Morty",
-        "descripcion": " Desarrollo interactivo que consume la API externa de Rick and Morty para listar, filtrar y renderizar de forma dinámica las tarjetas de los personajes.",
-        "habilidadesUsadas": "Js, TypeScrip, HTML, CSS."
+      "id": "2",
+      "titulo": "Appi-Ricky-and-Morty",
+      "descripcion": " Desarrollo interactivo que consume la API externa de Rick and Morty para listar, filtrar y renderizar de forma dinámica las tarjetas de los personajes.",
+      "habilidadesUsadas": "Js, TypeScrip, HTML, CSS."
     },
     {
-        "id": "3",
-        "titulo": "localstorage-y-rubros",
-        "descripcion": "Aplicación diseñada para la gestión y persistencia de datos localmente en el navegador, clasificando información de forma estructurada por rubros.",
-        "habilidadesUsadas": "Js, TypeScrip, HTML, CSS."
+      "id": "3",
+      "titulo": "localstorage-y-rubros",
+      "descripcion": "Aplicación diseñada para la gestión y persistencia de datos localmente en el navegador, clasificando información de forma estructurada por rubros.",
+      "habilidadesUsadas": "Js, TypeScrip, HTML, CSS."
+    },
+    {
+      "titulo": "proyecto de prueba ",
+      "descripcion": "Este es un proyecto de prueba para validar que el formulario conecta bien con la API.",
+      "habilidadesUsadas": "Angular, TypeScript",
+      "id": "EnNPTStDYEk"
     }
-]
+   
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -1,6 +1,9 @@
 <section class="projects-section">
   <div class="projects-container">
-    <h2 class="projects-title">Trabajos Destacados</h2>
+    <div class="projects-header">
+      <h2 class="projects-title">Trabajos Destacados</h2>
+      <a routerLink="/proyectonuevo" class="btn-nuevo-proyecto">+ Agregar nuevo proyecto</a>
+    </div>
     <div class="grid">
 
       @for (proyecto of projectos; track proyecto.id) {

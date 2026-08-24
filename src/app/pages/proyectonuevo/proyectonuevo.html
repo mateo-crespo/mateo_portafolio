@@ -1,0 +1,78 @@
+<section class="nuevo-proyecto-section">
+  <div class="form-container">
+
+    <p class="section-label">Gestión de proyectos</p>
+    <h2 class="section-title">Agregar nuevo proyecto</h2>
+
+    <form class="formulario" [formGroup]="proyectoForm" (ngSubmit)="guardarProyecto()" novalidate>
+
+      <div class="campo">
+        <label for="titulo">Título</label>
+        <input
+          type="text"
+          id="titulo"
+          placeholder="Nombre del proyecto"
+          formControlName="titulo"
+          [class.invalid]="titulo?.invalid && titulo?.touched"
+        />
+        @if (titulo?.invalid && titulo?.touched) {
+          <span class="error-msg">
+            @if (titulo?.errors?.['required']) {
+              El título es obligatorio.
+            } @else if (titulo?.errors?.['minlength']) {
+              El título debe tener al menos 3 caracteres.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          rows="4"
+          placeholder="Describí brevemente el proyecto"
+          formControlName="descripcion"
+          [class.invalid]="descripcion?.invalid && descripcion?.touched"
+        ></textarea>
+        @if (descripcion?.invalid && descripcion?.touched) {
+          <span class="error-msg">
+            @if (descripcion?.errors?.['required']) {
+              La descripción es obligatoria.
+            } @else if (descripcion?.errors?.['minlength']) {
+              La descripción debe tener al menos 20 caracteres.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="habilidadesUsadas">Tecnologías / habilidades usadas</label>
+        <input
+          type="text"
+          id="habilidadesUsadas"
+          placeholder="Ej: Angular, TypeScript, HTML, CSS"
+          formControlName="habilidadesUsadas"
+          [class.invalid]="habilidadesUsadas?.invalid && habilidadesUsadas?.touched"
+        />
+        @if (habilidadesUsadas?.invalid && habilidadesUsadas?.touched) {
+          <span class="error-msg">Ingresá al menos una tecnología o habilidad.</span>
+        }
+      </div>
+
+      <button type="submit" [disabled]="enviando">
+        {{ enviando ? 'Guardando...' : 'Guardar proyecto' }}
+      </button>
+
+      @if (exito) {
+        <p class="mensaje-exito">✅ Proyecto agregado correctamente. Ya se ve reflejado en la sección de Proyectos.</p>
+      }
+      @if (errorEnvio) {
+        <p class="mensaje-error">❌ No se pudo guardar el proyecto. Verificá que json-server esté corriendo (http://localhost:3000).</p>
+      }
+
+      <a routerLink="/" class="volver">← Volver al portafolio</a>
+    </form>
+
+  </div>
+</section>

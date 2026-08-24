@@ -1,24 +1,29 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { Projectos } from '../../service/projectos';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Projectos, Proyecto } from '../../service/projectos';
 
 @Component({
   selector: 'app-projecs',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './projecs.html',
   styleUrl: './projecs.css'
 })
-export class Projecs {
-  projectos:any = []
-  constructor(private servicio: Projectos, private cdr: ChangeDetectorRef){
-    this.servicio.obtenerProyecto().subscribe({
+export class Projecs implements OnInit {
+  projectos: Proyecto[] = [];
+
+  constructor(private servicio: Projectos, private cdr: ChangeDetectorRef) {
+    this.servicio.proyectos$.subscribe({
       next: (data) => {
-        this.projectos=data
-      },
-      error: (error) => console.error(error),
-      complete: () => {
-        this.cdr.detectChanges()
+        this.projectos = data;
+        this.cdr.detectChanges();
       }
-    })
+    });
+  }
+
+  ngOnInit(): void {
+    this.servicio.obtenerProyecto().subscribe({
+      error: (error) => console.error(error)
+    });
   }
 }

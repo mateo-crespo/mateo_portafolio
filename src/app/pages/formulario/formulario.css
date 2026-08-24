@@ -1,0 +1,130 @@
+.form-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: #0f1115;
+  color: #e9e9ef;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 480px;
+  background: #171a21;
+  border: 1px solid #262b36;
+  border-radius: 14px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.form-header {
+  margin-bottom: 2rem;
+}
+
+.form-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c8cff;
+  margin-bottom: 0.5rem;
+}
+
+.form-header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.form-header p {
+  margin: 0;
+  color: #9a9fae;
+  font-size: 0.95rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.field-row {
+  display: flex;
+  gap: 1rem;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #c7cad3;
+}
+
+input {
+  background: #0f1115;
+  border: 1px solid #2c3140;
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder {
+  color: #5c6172;
+}
+
+input:focus {
+  border-color: #7c8cff;
+  box-shadow: 0 0 0 3px rgba(124, 140, 255, 0.2);
+}
+
+input.invalid {
+  border-color: #ef5a6f;
+}
+
+.error {
+  color: #ef5a6f;
+  font-size: 0.78rem;
+}
+
+.submit-btn {
+  margin-top: 0.5rem;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #7c8cff;
+  color: #0f1115;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.submit-btn:hover {
+  background: #94a1ff;
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 480px) {
+  .field-row {
+    flex-direction: column;
+  }
+
+  .form-card {
+    padding: 2rem 1.5rem;
+  }
+}

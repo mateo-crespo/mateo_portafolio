@@ -1,0 +1,109 @@
+<section class="form-page">
+  <div class="form-card">
+    <header class="form-header">
+      <span class="form-eyebrow">Portafolio · Mateo</span>
+      <h1>Crear cuenta</h1>
+      <p>Completá tus datos para registrarte.</p>
+    </header>
+
+    <form [formGroup]="formulario" (ngSubmit)="resgistrarUsuario()" novalidate>
+
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="Tu nombre"
+          [class.invalid]="Nombre?.invalid && Nombre?.touched"
+        />
+        @if (Nombre?.invalid && Nombre?.touched) {
+          <small class="error">El nombre es obligatorio.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="apellido">Apellido</label>
+        <input
+          id="apellido"
+          type="text"
+          formControlName="apellido"
+          placeholder="Tu apellido"
+          [class.invalid]="formulario.get('apellido')?.invalid && formulario.get('apellido')?.touched"
+        />
+        @if (formulario.get('apellido')?.invalid && formulario.get('apellido')?.touched) {
+          <small class="error">El apellido es obligatorio.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="tu@email.com"
+          [class.invalid]="formulario.get('email')?.invalid && formulario.get('email')?.touched"
+        />
+        @if (formulario.get('email')?.touched && formulario.get('email')?.hasError('required')) {
+          <small class="error">El email es obligatorio.</small>
+        }
+        @if (formulario.get('email')?.touched && formulario.get('email')?.hasError('email')) {
+          <small class="error">Ingresá un email válido.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          type="text"
+          formControlName="usuario"
+          placeholder="Elegí un nombre de usuario"
+          [class.invalid]="formulario.get('usuario')?.invalid && formulario.get('usuario')?.touched"
+        />
+        @if (formulario.get('usuario')?.invalid && formulario.get('usuario')?.touched) {
+          <small class="error">El usuario es obligatorio.</small>
+        }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="contrasenia">Contraseña</label>
+          <input
+            id="contrasenia"
+            type="password"
+            formControlName="contrasenia"
+            placeholder="Mínimo 6 caracteres"
+            [class.invalid]="formulario.get('contrasenia')?.invalid && formulario.get('contrasenia')?.touched"
+          />
+          @if (formulario.get('contrasenia')?.touched && formulario.get('contrasenia')?.hasError('required')) {
+            <small class="error">La contraseña es obligatoria.</small>
+          }
+          @if (formulario.get('contrasenia')?.touched && formulario.get('contrasenia')?.hasError('minlength')) {
+            <small class="error">Debe tener al menos 6 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="contrasenia2">Repetir contraseña</label>
+          <input
+            id="contrasenia2"
+            type="password"
+            formControlName="contrasenia2"
+            placeholder="Repetí tu contraseña"
+            [class.invalid]="formulario.get('contrasenia2')?.invalid && formulario.get('contrasenia2')?.touched"
+          />
+          @if (formulario.get('contrasenia2')?.touched && formulario.get('contrasenia2')?.hasError('required')) {
+            <small class="error">Repetí la contraseña.</small>
+          }
+          @if (formulario.get('contrasenia2')?.touched && formulario.get('contrasenia2')?.hasError('minlength')) {
+            <small class="error">Debe tener al menos 6 caracteres.</small>
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Registrarme</button>
+    </form>
+  </div>
+</section>
